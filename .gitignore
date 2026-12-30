@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+output/
+weights/
+datasets/
+.env
+.env.*
+!.env.example
+*.log
+events.out.tfevents.*
+*.pt
+*.pth
+*.safetensors

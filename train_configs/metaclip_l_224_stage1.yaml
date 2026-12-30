@@ -1,0 +1,65 @@
+# MetaCLIP ViT-L/14-224 + Infinity-2B: projector training.
+training:
+  stage: stage1
+  output_dir: output/metaclip_l_224/stage1
+  mixed_precision: bf16
+  gradient_accumulation_steps: 2
+  max_train_steps: 15000
+  seed: 42
+  deterministic: true
+  checkpointing_steps: 250
+  checkpointing_schedule:
+    - {start_step: 0, every_steps: 500}
+    - {start_step: 9000, end_step: 10000, every_steps: 50}
+    - {start_step: 10000, every_steps: 500}
+  lora_checkpointing_steps: 25
+  lora_checkpointing_schedule: []
+  save_full_checkpoint: true
+  init_from_checkpoint: ''
+data:
+  img_dir: ${oc.env:SGF_DATA_ROOT,datasets/cc3m}
+  img_size: 512
+  train_batch_size: 2
+  num_workers: 8
+  seed: 42
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 4
+clip:
+  family: metaclip
+  model_name_or_path: ${oc.env:SGF_CLIP_PATH,weights/metaclip-l14-fullcc2.5b}
+  image_size: 224
+projector:
+  hidden_dim: 4096
+  cond_tokens: 77
+infinity:
+  transformer_path: ${oc.env:SGF_INFINITY_PATH,weights/infinity_2b_reg.pth}
+  vae_path: ${oc.env:SGF_VAE_PATH,weights/infinity_vae_d32reg.pth}
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, out_proj]
+margin_regularization:
+  enabled: true
+  weight: 0.5
+  margin: 0.05
+  max_scales: 5
+hierarchical_boosting:
+  enabled: true
+  max_scales: 7
+  points:
+    - {start_step: 0, scales: 3}
+    - {start_step: 3000, scales: 4}
+    - {start_step: 6000, scales: 5}
+    - {start_step: 10000, scales: 6}
+    - {start_step: 13000, scales: 7}
+optim:
+  learning_rate: 4.0e-5
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 0.01
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0
+  lr_warmup_steps: 500
+  min_lr_ratio: 0.0
