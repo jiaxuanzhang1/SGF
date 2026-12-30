@@ -38,7 +38,7 @@
 
 ## ✨ Updates
 
-- **[2026-12]** Official code and all six merged model checkpoints are released.
+- **[2026-12]** Official code and all six model checkpoints are released.
 
 ---
 
@@ -115,7 +115,7 @@ weights/
 
 ## ⭐ Released Weights
 
-All six SGF-enhanced full model weights (visual LoRA already merged into the base encoders; pure `state_dict` `.pt` files with no training metadata) are available on **[Google Drive](https://drive.google.com/drive/folders/1SUKiiiAhZXTjfDmN95x_88oOkuO3cYWf)**:
+All six SGF-enhanced model weights (pure `state_dict` `.pt` files) are available on **[Google Drive](https://drive.google.com/drive/folders/1SUKiiiAhZXTjfDmN95x_88oOkuO3cYWf)**:
 
 | CLIP Backbone | Resol. | MMVP-VLM (Original) | MMVP-VLM (SGF) | Checkpoint File |
 | :--- | :---: | :---: | :---: | :--- |
@@ -222,7 +222,7 @@ python evaluation/evaluate_mmvp.py \
   --checkpoint /path/to/sgf_siglip_so400m_14_384.pt
 ```
 
-To evaluate a Stage-2 visual LoRA checkpoint before merging, pass `--lora_checkpoint /path/to/lora-step-xxxx.pt` instead of `--checkpoint`.
+To evaluate a Stage-2 visual LoRA checkpoint, pass `--lora_checkpoint /path/to/lora-step-xxxx.pt` instead of `--checkpoint`.
 
 ---
 

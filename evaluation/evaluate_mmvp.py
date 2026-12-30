@@ -59,7 +59,7 @@ def load_model_and_processors(model_family, vision_tower_name, image_size):
 
 def apply_weights(model, checkpoint="", lora_checkpoint="", lora_r=16, lora_alpha=32, lora_target_modules="q_proj,k_proj,v_proj,out_proj"):
     if checkpoint and lora_checkpoint:
-        raise ValueError("Specify either --checkpoint (merged weights) or --lora_checkpoint, not both.")
+        raise ValueError("Specify either --checkpoint or --lora_checkpoint, not both.")
 
     if checkpoint:
         state_dict = torch.load(checkpoint, map_location="cpu", weights_only=True)
@@ -174,7 +174,7 @@ def parse_args():
     parser.add_argument("--vision_tower_name", type=str, required=True, help="Hugging Face model ID or local path.")
     parser.add_argument("--model_family", type=str, default="clip", choices=["clip", "openai", "metaclip", "siglip", "siglip2"])
     parser.add_argument("--image_size", type=int, default=224)
-    parser.add_argument("--checkpoint", type=str, default="", help="Path to a merged SGF .pt state_dict file.")
+    parser.add_argument("--checkpoint", type=str, default="", help="Path to an SGF .pt state_dict file.")
     parser.add_argument("--lora_checkpoint", type=str, default="", help="Optional Stage-2 visual LoRA .pt checkpoint.")
     parser.add_argument("--output_csv", type=str, default="", help="Optional path to save per-pair predictions.")
     return parser.parse_args()
