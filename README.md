@@ -115,7 +115,7 @@ weights/
 
 ## ⭐ Released Weights
 
-All six SGF-enhanced model weights (pure `state_dict` `.pt` files) are available on **[Google Drive](https://drive.google.com/drive/folders/1SUKiiiAhZXTjfDmN95x_88oOkuO3cYWf)**:
+All six SGF-enhanced model weights are available on **[Google Drive](https://drive.google.com/drive/folders/1SUKiiiAhZXTjfDmN95x_88oOkuO3cYWf)**:
 
 | CLIP Backbone | Resol. | MMVP-VLM (Original) | MMVP-VLM (SGF) | Checkpoint File |
 | :--- | :---: | :---: | :---: | :--- |
