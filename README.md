@@ -3,6 +3,9 @@
 <h1>See More from Less: Sample-Efficient Generative Feedback for Fine-Grained Visual Understanding</h1>
 
 <p>
+  <a href="https://arxiv.org/abs/2612.48067">
+    <img src="https://img.shields.io/badge/arXiv-2612.48067-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv">
+  </a>
   <a href="https://drive.google.com/drive/folders/1SUKiiiAhZXTjfDmN95x_88oOkuO3cYWf">
     <img src="https://img.shields.io/badge/Weights-Google%20Drive-4285F4?style=flat-square&logo=googledrive&logoColor=white" alt="Google Drive Weights">
   </a>
@@ -38,7 +41,7 @@
 
 ## ✨ Updates
 
-- **[2026-12]** Official code and all six model checkpoints are released.
+- **[2026-12]** Paper ([arXiv:2612.48067](https://arxiv.org/abs/2612.48067)), official code, and all six model checkpoints are released.
 
 ---
 
@@ -223,6 +226,21 @@ python evaluation/evaluate_mmvp.py \
 ```
 
 To evaluate a Stage-2 visual LoRA checkpoint, pass `--lora_checkpoint /path/to/lora-step-xxxx.pt` instead of `--checkpoint`.
+
+---
+
+## ✒️ Citation
+
+If you find this work helpful, please consider citing our paper:
+
+```bibtex
+@article{zhang2026sgf,
+  title={See More from Less: Sample-Efficient Generative Feedback for Fine-Grained Visual Understanding},
+  author={Zhang, Jiaxuan and Xu, Qianqian and Wen, Peisong and Han, Boyu and Dai, Siran and Liu, Yang and Huang, Qingming},
+  journal={arXiv preprint arXiv:2612.48067},
+  year={2026}
+}
+```
 
 ---
 
